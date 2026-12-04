@@ -1,10 +1,11 @@
+#Load Amazon-Book interaction lists and construct a sparse bipartite graph.
 from pathlib import Path
 
 from scipy.sparse import csr_matrix
 
 
 def read_interactions(path):
-    """Return user IDs mapped to sets of book IDs; merge repeated records."""
+#Return user IDs mapped to sets of book IDs; merge repeated records.
     user_books = {}
     with Path(path).open(encoding="utf-8") as file:
         for line_number, line in enumerate(file, start=1):
@@ -23,8 +24,8 @@ def read_interactions(path):
 class InteractionGraph:
     """Sparse undirected user-book graph constructed from training data.
 
-    Invariants: user and book IDs belong to separate namespaces. Each unique
-    interaction occurs once in user_books and once in book_users.
+    Invariants: user and book IDs belong to separate namespaces. 
+    Each uniqueinteraction occurs once in user_books and once in book_users. 
     Matrix rows represent sorted user IDs; columns represent sorted book IDs. 
     Every stored matrix value is 1, and no unobserved interaction is stored.
     """
